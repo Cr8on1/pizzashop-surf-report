@@ -105,14 +105,14 @@ const VSG = (() => {
     en: { app:'Surf Report', sub:'Costa Rica Pacific',  tSpots:'Surf', tQuiver:'My quiver', tNews:'News', yours:'Your breaks', all:'All Pacific breaks',
       rate:['Flat','Poor','Fair','Good','Epic'], ws:{glassy:'Glassy',off:'Offshore','xoff':'Cross-offshore',cross:'Cross-shore','xon':'Cross-onshore',on:'Onshore'},
       tide:'Tide', rising:'rising', falling:'falling', low:'Low', high:'High', mid:'Mid', water:'Water', wind:'Wind', period:'Period', swell:'Swell',
-      primary:'Primary swell', secondary:'Secondary swell', windsea:'Wind waves', next48:'Next 48 hours', week:'7 days', tideToday:'Tide today', sun:'Sun',
+      primary:'Primary swell', secondary:'Secondary swell', windsea:'Wind waves', next48:'Next 48 hours', week:'7 days', tideToday:'Tide', sun:'Sun',
       cams:'Live cams', nearCam:'No cam here yet. Nearest:', noCam:'No public cam found for this break yet.', about:'About the break', back:'All breaks',
       no:{lvl:'Not a break for you yet',big:'Too big for you today'},
       noTxt:{beg:'{s} is not a place to learn. Even at 1–2 ft it has strong rips and a hard shorebreak, and people get into real trouble. Learn somewhere mellower, ideally with an instructor.',
         int:'{s} is for advanced surfers: heavy, hollow waves and strong rips. Build up at mellower breaks first.',
         big:'At {z} today, {s} is past your level. Sit this one out or pick a smaller break.'},
       tryAlt:'Try instead', lvlTag:['', 'Not for beginners', 'Advanced only'],
-      gusts:'gusts', swells:'Swells', bestTide:'Best tide', bestSwell:'Best swell', bestWind:'Best wind', worksAt:'Works at', tl:['Low','Mid','High'], tlTo:'to', allTides:'All tides', bestToday:'Best tide today', noneToday:'Not in daylight today', bestNote:'Shaded on the chart', watch:'Swell watch', watchNote:'Days 8 to 16. Colors use the same ratings, from the swell alone: wind and tide can’t be forecast this far out. An early look that often changes, so check again as it gets closer.',
+      gusts:'gusts', swells:'Swells', tomorrow:'Tomorrow', keyBest:'Best tide for this break', keyDark:'Dark', keyTw:'Twilight', bestOn:'Best tide', bestTide:'Best tide', bestSwell:'Best swell', bestWind:'Best wind', worksAt:'Works at', tl:['Low','Mid','High'], tlTo:'to', allTides:'All tides', bestToday:'Best tide', noneToday:'Not in daylight', bestNote:'shaded green', watch:'Swell watch', watchNote:'Days 8 to 16. Colors use the same ratings, from the swell alone: wind and tide can’t be forecast this far out. An early look that often changes, so check again as it gets closer.',
       conf:['Looking likely','Possible','Early sign'], alertT:'Swell on the way', alertTxt:'{p}s {dir} swell, around {z} at {s}, from {day}.', noWatch:'No long-range data right now.', watchHere:'Swell watch', keyQ:'What the colors mean', keyTxt:'Bar length is wave size. Color is the rating: size for this break, period, wind and tide. Each day shows its best daylight hour.', firstLight:'First light', lastLight:'Last light', airT:'Air', uvLvl:['low','moderate','high','very high','extreme'], uvTip:'SPF 50', energy:'Wave power', energyNote:'Offshore swell energy (estimate). Higher means more push in the waves.',
       eLvl:['Weak','Moderate','Solid','Strong','Heavy'], per:'Period',
       boardFor:'Board for today', ideal:'Best fit', fromQuiver:'From your quiver', addBoards:'Add your boards in My quiver for a pick from what you own.',
@@ -130,18 +130,18 @@ const VSG = (() => {
       demo:'Sample data: this preview can’t reach the live forecast. Install the app from its own address to get real conditions.', loading:'Loading forecast…',
       fail:'Couldn’t load the forecast. Check your connection and pull to refresh.', retry:'Try again', install:'Install app',
       attr:'Forecast: Open-Meteo.com (CC BY 4.0). Surf height is estimated from offshore swell; tides are modelled, not from a tide table. Always check the water yourself.',
-      noTide:'No tide data for this spot.', sunrise:'Sunrise', sunset:'Sunset', fav:'Add to your breaks', unfav:'Remove from your breaks', now:'Now', today:'Today' },
+      noTide:'No tide data for this spot.', sunrise:'Sunrise', sunset:'Sunset', fav:'Add to your breaks', unfav:'Remove from your breaks', now:'Now', today:'Today', yesterday:'Yesterday' },
     es: { app:'Reporte de Surf', sub:'Pacífico de Costa Rica',  tSpots:'Surf', tQuiver:'Mis tablas', tNews:'Noticias', yours:'Tus playas', all:'Todo el Pacífico',
       rate:['Plano','Malo','Regular','Bueno','Épico'], ws:{glassy:'Cristalino',off:'Offshore','xoff':'Cruzado offshore',cross:'Cruzado','xon':'Cruzado onshore',on:'Onshore'},
       tide:'Marea', rising:'subiendo', falling:'bajando', low:'Baja', high:'Alta', mid:'Media', water:'Agua', wind:'Viento', period:'Período', swell:'Swell',
-      primary:'Swell principal', secondary:'Swell secundario', windsea:'Mar de viento', next48:'Próximas 48 horas', week:'7 días', tideToday:'Marea hoy', sun:'Sol',
+      primary:'Swell principal', secondary:'Swell secundario', windsea:'Mar de viento', next48:'Próximas 48 horas', week:'7 días', tideToday:'Marea', sun:'Sol',
       cams:'Cámaras en vivo', nearCam:'Aún no hay cámara aquí. La más cercana:', noCam:'No encontramos una cámara pública para esta playa.', about:'Sobre la ola', back:'Todas las playas',
       no:{lvl:'Todavía no es una ola para vos',big:'Muy grande para vos hoy'},
       noTxt:{beg:'{s} no es para aprender. Aun con 1–2 pies tiene corrientes fuertes y una orilla que revienta duro, y la gente se mete en problemas serios. Aprendé en un lugar más tranquilo, idealmente con instructor.',
         int:'{s} es para surfistas avanzados: olas pesadas y tuberas con corrientes fuertes. Agarrá experiencia en playas más tranquilas primero.',
         big:'Con {z} hoy, {s} pasa tu nivel. Mejor no entrar o buscá una playa más pequeña.'},
       tryAlt:'Probá mejor', lvlTag:['', 'No para principiantes', 'Solo avanzados'],
-      gusts:'ráfagas', swells:'Swells', bestTide:'Mejor marea', bestSwell:'Mejor swell', bestWind:'Mejor viento', worksAt:'Funciona con', tl:['Baja','Media','Alta'], tlTo:'a', allTides:'Todas las mareas', bestToday:'Mejor marea hoy', noneToday:'No hay con luz hoy', bestNote:'Sombreado en el gráfico', watch:'Vigilancia de swell', watchNote:'Días 8 a 16. Los colores usan las mismas calificaciones, solo con el swell: el viento y la marea no se pueden pronosticar tan lejos. Un primer vistazo que cambia seguido, revisalo de nuevo cuando se acerque.',
+      gusts:'ráfagas', swells:'Swells', tomorrow:'Mañana', keyBest:'Mejor marea para esta playa', keyDark:'Noche', keyTw:'Penumbra', bestOn:'Mejor marea', bestTide:'Mejor marea', bestSwell:'Mejor swell', bestWind:'Mejor viento', worksAt:'Funciona con', tl:['Baja','Media','Alta'], tlTo:'a', allTides:'Todas las mareas', bestToday:'Mejor marea', noneToday:'No hay con luz', bestNote:'sombreado verde', watch:'Vigilancia de swell', watchNote:'Días 8 a 16. Los colores usan las mismas calificaciones, solo con el swell: el viento y la marea no se pueden pronosticar tan lejos. Un primer vistazo que cambia seguido, revisalo de nuevo cuando se acerque.',
       conf:['Se ve probable','Posible','Primera señal'], alertT:'Viene swell', alertTxt:'Swell del {dir} de {p}s, cerca de {z} en {s}, desde el {day}.', noWatch:'No hay datos de largo plazo por ahora.', watchHere:'Vigilancia de swell', keyQ:'Qué significan los colores', keyTxt:'El largo de la barra es el tamaño de la ola. El color es la calificación: tamaño para esta playa, período, viento y marea. Cada día muestra su mejor hora con luz.', firstLight:'Primera luz', lastLight:'Última luz', airT:'Aire', uvLvl:['bajo','moderado','alto','muy alto','extremo'], uvTip:'SPF 50', energy:'Potencia de ola', energyNote:'Energía del swell mar adentro (estimada). Más alta significa olas con más empuje.',
       eLvl:['Débil','Moderada','Sólida','Fuerte','Pesada'], per:'Período',
       boardFor:'Tabla para hoy', ideal:'La ideal', fromQuiver:'De tus tablas', addBoards:'Agregá tus tablas en Mis tablas para elegir entre las que tenés.',
@@ -159,7 +159,7 @@ const VSG = (() => {
       demo:'Datos de ejemplo: esta vista previa no puede cargar el pronóstico en vivo. Instalá la app desde su propia dirección para ver condiciones reales.', loading:'Cargando pronóstico…',
       fail:'No se pudo cargar el pronóstico. Revisá tu conexión e intentá de nuevo.', retry:'Reintentar', install:'Instalar app',
       attr:'Pronóstico: Open-Meteo.com (CC BY 4.0). La altura de surf se estima del swell mar adentro; la marea es modelada, no de una tabla de mareas. Siempre revisá el mar vos mismo.',
-      noTide:'No hay datos de marea para esta playa.', sunrise:'Amanecer', sunset:'Atardecer', fav:'Agregar a tus playas', unfav:'Quitar de tus playas', now:'Ahora', today:'Hoy' },
+      noTide:'No hay datos de marea para esta playa.', sunrise:'Amanecer', sunset:'Atardecer', fav:'Agregar a tus playas', unfav:'Quitar de tus playas', now:'Ahora', today:'Hoy', yesterday:'Ayer' },
   };
 
   // Theme overrides: shallow-merge each language's strings.
@@ -334,9 +334,9 @@ const VSG = (() => {
   // Deterministic sample data for the preview (and for tests).
   function sample(spot, start) {
     const time = [], sh = [], sp = [], sd = [], h2 = [], p2 = [], d2 = [], wh = [], wp = [], wd = [], sl = [], sst = [], ws = [], wdir = [], wg = [], at = [];
-    const base = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const base = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1); // from yesterday, like the live data
     const ph = (spot.lat * 7 + spot.lon) % 3;
-    for (let i = 0; i < 168; i++) {
+    for (let i = 0; i < 192; i++) {
       const dt = new Date(base.getTime() + i * 3600e3), day = i / 24, hr = dt.getHours();
       time.push(`${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}T${String(hr).padStart(2, '0')}:00`);
       sh.push(+(0.95 + 0.45 * Math.sin(day * 0.9 + 1)).toFixed(2)); sp.push(+(14 + 2.5 * Math.sin(day * 0.7)).toFixed(1)); sd.push(205 + 8 * Math.sin(day));
@@ -345,7 +345,7 @@ const VSG = (() => {
       const sb = hr >= 11 && hr <= 17; ws.push(sb ? 9 + 3 * Math.sin(day) : 4); wdir.push(sb ? 235 : 40); wg.push(sb ? 15 : 7); at.push(+(25 + 5 * Math.sin((hr - 9) / 24 * 2 * Math.PI)).toFixed(1));
     }
     const daily = { time: [], sunrise: [], sunset: [] };
-    for (let k = 0; k < 7; k++) { const d = time[k * 24].slice(0, 10); daily.time.push(d); daily.sunrise.push(d + 'T05:40'); daily.sunset.push(d + 'T17:30'); (daily.uv_index_max ||= []).push(10.5); }
+    for (let k = 0; k < 8; k++) { const d = time[k * 24].slice(0, 10); daily.time.push(d); daily.sunrise.push(d + 'T05:40'); daily.sunset.push(d + 'T17:30'); (daily.uv_index_max ||= []).push(10.5); }
     return [{ hourly: { time, swell_wave_height: sh, swell_wave_period: sp, swell_wave_direction: sd, secondary_swell_wave_height: h2, secondary_swell_wave_period: p2,
       secondary_swell_wave_direction: d2, wind_wave_height: wh, wind_wave_period: wp, wind_wave_direction: wd, sea_level_height_msl: sl, sea_surface_temperature: sst } },
       { hourly: { time, wind_speed_10m: ws, wind_direction_10m: wdir, wind_gusts_10m: wg, temperature_2m: at }, daily }];
@@ -378,7 +378,7 @@ if (typeof window !== 'undefined') {
   const st = {
     lang: store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'),
     units: store.get('units', 'ft'), favs: store.get('favs', ['jaco', 'hermosa']), level: store.get('level', 2), quiver: store.get('quiver', []),
-    data: null, demo: false, stamp: null, offline: false, promo: null, err: null, msg: null, busy: false, rmArm: false,
+    tday: 0, data: null, demo: false, stamp: null, offline: false, promo: null, err: null, msg: null, busy: false, rmArm: false,
   };
   const t = () => T[st.lang];
   const nm = v => typeof v === 'string' ? v : v[st.lang];
@@ -422,15 +422,15 @@ if (typeof window !== 'undefined') {
   async function fetchLive() {
     const la = SPOTS.map(s => s.lat).join(','), lo = SPOTS.map(s => s.lon).join(',');
     const [mar, fc] = await Promise.all([
-      getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&hourly=${MV}&timezone=${TZ}&forecast_days=7&cell_selection=sea`),
-      getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,uv_index&daily=sunrise,sunset,uv_index_max&wind_speed_unit=kn&timezone=${TZ}&forecast_days=7`),
+      getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&hourly=${MV}&timezone=${TZ}&forecast_days=7&past_days=1&cell_selection=sea`),
+      getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,uv_index&daily=sunrise,sunset,uv_index_max&wind_speed_unit=kn&timezone=${TZ}&forecast_days=7&past_days=1`),
     ]);
     const M = arr(mar), F = arr(fc), raw = {};
     await Promise.all(SPOTS.map(async (s, i) => {
       let m = M[i];
       // Some coastal cells come back empty from the default model mix: retry with NOAA's 0.16° wave model.
       if (!m?.hourly?.swell_wave_height?.some(v => v != null)) {
-        try { m = await getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&hourly=${MV}&timezone=${TZ}&forecast_days=7&cell_selection=sea&models=ncep_gfswave016`); } catch {}
+        try { m = await getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&hourly=${MV}&timezone=${TZ}&forecast_days=7&past_days=1&cell_selection=sea&models=ncep_gfswave016`); } catch {}
       }
       raw[s.id] = [m, F[i]];
     }));
@@ -607,6 +607,17 @@ if (typeof window !== 'undefined') {
     }
     return w;
   }
+  function tideBlock(spot, d) {
+    const L = t(), ds = [...new Set(d.hours.map(x => x.d))], today = local().slice(0, 10), ti = Math.max(0, ds.indexOf(today));
+    const tabs = [[-1, L.yesterday], [0, L.today], [1, L.tomorrow]].filter(([o]) => ds[ti + o]);
+    const off = tabs.some(([o]) => o === st.tday) ? st.tday : 0, day = ds[ti + off];
+    const w = bestWindows(spot, d, day), lt = light(spot, d, day), allT = spot.tide[0] <= 0.05 && spot.tide[1] >= 0.95;
+    return `<div class="seg tdays">${tabs.map(([o, lab]) => `<button data-tday="${o}" aria-pressed="${o === off}">${esc(lab)}</button>`).join('')}</div>
+      ${tideSVG(d, day, spot)}
+      <div class="tkey">${allT ? '' : `<span><i style="background:var(--r4);opacity:.45"></i>${esc(L.keyBest)}</span>`}<span><i style="background:currentColor;opacity:.25"></i>${esc(L.keyDark)}</span><span><i style="background:currentColor;opacity:.12"></i>${esc(L.keyTw)}</span></div>
+      ${w == null ? '' : `<p class="besttide"><b>${esc(L.bestToday)} (${esc(tideWords(spot))}):</b> ${w.length ? w.map(([a, b]) => `${fmtH(a)}–${fmtH(b)}`).join(', ') + (allT ? '' : ` · <span class="note">${esc(L.bestNote)}</span>`) : esc(L.noneToday)}</p>`}
+      ${lt ? `<div class="sun4"><span><b>${esc(L.firstLight)}</b>${fmtH(lt.fl)}</span><span><b>${esc(L.sunrise)}</b>${fmtH(lt.sr)}</span><span><b>${esc(L.sunset)}</b>${fmtH(lt.ss)}</span><span><b>${esc(L.lastLight)}</b>${fmtH(lt.ll)}</span></div>` : ''}`;
+  }
   function tideSVG(d, day, spot) {
     const idx = d.hours.map((h, i) => [h, i]).filter(([h]) => h.d === day && h.sea != null);
     if (idx.length < 6) return `<p class="note">${esc(t().noTide)}</p>`;
@@ -618,7 +629,7 @@ if (typeof window !== 'undefined') {
     const lt = spot && light(spot, d, day), band = (a, b, op) => b > a ? `<rect x="${x(a).toFixed(1)}" y="0" width="${(x(b) - x(a)).toFixed(1)}" height="${H - 10}" fill="currentColor" opacity="${op}"/>` : '';
     return `<svg viewBox="0 0 ${W} ${H + 10}" role="img" aria-label="${esc(t().tideToday)}">
       ${lt ? band(0, lt.fl, .13) + band(lt.fl, lt.sr, .06) + band(lt.ss, lt.ll, .06) + band(lt.ll, 23, .13) : ''}
-      ${spot ? (bestWindows(spot, d, day) || []).map(([a, b]) => `<rect x="${x(a).toFixed(1)}" y="0" width="${(x(b) - x(a)).toFixed(1)}" height="${H - 10}" fill="var(--r4)" opacity=".22"/>`).join('') : ''}
+      ${spot && !(spot.tide[0] <= 0.05 && spot.tide[1] >= 0.95) ? (bestWindows(spot, d, day) || []).map(([a, b]) => `<rect x="${x(a).toFixed(1)}" y="0" width="${(x(b) - x(a)).toFixed(1)}" height="${H - 10}" fill="var(--r4)" opacity=".22"/>`).join('') : ''}
       <polygon points="${x(idx[0][0].hr)},${H - 10} ${pts} ${x(idx[idx.length - 1][0].hr)},${H - 10}" fill="${C.tide}" fill-opacity=".18"/>
       <polyline points="${pts}" fill="none" stroke="${C.tide}" stroke-width="2.5"/>
       ${ex.map(e => { const f = Math.floor(e.i), xx = clampX(x(d.hours[f].hr + e.i - f)), yy = y(e.v); return `<circle cx="${xx}" cy="${yy}" r="3.5" fill="${C.tide}"/><text x="${Math.min(W - 34, Math.max(34, xx))}" y="${e.hi ? Math.max(12, yy - 8) : yy + 16}" text-anchor="middle" font-size="12" fill="currentColor">${esc((e.hi ? t().high : t().low) + ' ' + exTime(d, e))}</text>`; }).join('')}
@@ -638,7 +649,7 @@ if (typeof window !== 'undefined') {
     if (!spot || !d) return vSpots();
     const i = nowIdx(d), h = d.hours[i];
     const next = d.hours.slice(i, i + 48).filter(daylight);
-    const days = [...new Set(d.hours.map(x => x.d))].slice(0, 7);
+    const allDays = [...new Set(d.hours.map(x => x.d))], ti = Math.max(0, allDays.indexOf(h.d)), days = allDays.slice(Math.max(0, ti - 1), ti + 7);
     const maxHi = Math.max(...d.hours.filter(daylight).map(x => x.s.hi), 0.3);
     const sun = d.sun ? d.sun.time.indexOf(h.d) : -1;
     const near = !spot.cams && nearestCam(spot);
@@ -656,7 +667,7 @@ if (typeof window !== 'undefined') {
         const hs = d.hours.filter(x => x.d === dd && daylight(x)); if (!hs.length) return '';
         const best = hs.reduce((a, b) => b.r > a.r || (b.r === a.r && b.s.hi > a.s.hi) ? b : a);
         const lo = Math.min(...hs.map(x => x.s.lo)), hi = Math.max(...hs.map(x => x.s.hi));
-        return `<div class="d"><span>${esc(dd === h.d ? L.today : dayName(dd))}</span><div class="track"><div class="fill r${best.r}" style="width:${Math.max(6, hi / maxHi * 100).toFixed(0)}%"></div></div>
+        return `<div class="d"><span${dd < h.d ? ' class="past"' : ''}>${esc(dd === h.d ? L.today : dd < h.d ? L.yesterday : dayName(dd))}</span><div class="track"><div class="fill r${best.r}" style="width:${Math.max(6, hi / maxHi * 100).toFixed(0)}%"></div></div>
           <span class="num" style="text-align:end">${ht(lo, hi)} ${hu()}</span><span></span><small class="note">${best.s.lead ? `${esc(L.swell)} ${Math.round(best.s.lead.t)}s ${compass(best.s.lead.d)}` : ''}</small></div>`;
       }).join('')}</div>${colorKey()}
       <h2 class="sec">${esc(L.watch)}</h2>${watchCard(spot, d)}
@@ -664,9 +675,7 @@ if (typeof window !== 'undefined') {
         `<div class="kv"><b>${esc(lab)}</b><span class="num">${c.h != null ? sw(c.h) : '–'}${c.t != null ? ` <span class="per">@ ${Math.round(c.t)}s</span>` : ''}</span><small>${c.d != null ? arrow(c.d) + ' ' + compass(c.d) + ' ' + Math.round(c.d) + '°' : ''}</small></div>`).join('')}
         <div class="kv"><b>${esc(L.energy)}</b><span class="num">${Math.round(h.pow)} kW/m</span><small>${esc(L.eLvl[eIdx(h.pow)])}</small></div></div>
       <p class="note">${esc(L.energyNote)}</p>
-      <h2 class="sec">${esc(L.tideToday)}</h2><div class="card tide">${tideSVG(d, h.d, spot)}
-      ${(() => { const w = bestWindows(spot, d, h.d); if (w == null) return ''; return `<p class="besttide"><b>${esc(L.bestToday)} (${esc(tideWords(spot))}):</b> ${w.length ? w.map(([a, b]) => `${fmtH(a)}–${fmtH(b)}`).join(', ') + ` · <span class="note">${esc(L.bestNote)}</span>` : esc(L.noneToday)}</p>`; })()}
-      ${(() => { const lt = light(spot, d, h.d); return lt ? `<div class="sun4"><span><b>${esc(L.firstLight)}</b>${fmtH(lt.fl)}</span><span><b>${esc(L.sunrise)}</b>${fmtH(lt.sr)}</span><span><b>${esc(L.sunset)}</b>${fmtH(lt.ss)}</span><span><b>${esc(L.lastLight)}</b>${fmtH(lt.ll)}</span></div>` : ''; })()}</div>
+      <h2 class="sec">${esc(L.tideToday)}</h2><div class="card tide" id="tidebox">${tideBlock(spot, d)}</div>
       <h2 class="sec">${esc(L.cams)}</h2>`;
     if (spot.cams) o += `<div class="cams">${spot.cams.map(([n, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">▶ ${esc(n)}</a>`).join('')}</div>`;
     else if (near) o += `<p class="note">${esc(L.nearCam)} ${esc(near[0].n)} (${near[1]} km)</p><div class="cams">${near[0].cams.map(([n, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">▶ ${esc(n)}</a>`).join('')}</div>`;
@@ -776,6 +785,7 @@ if (typeof window !== 'undefined') {
     else if (b.id === 'star') { const id = location.hash.slice(6); st.favs = st.favs.includes(id) ? st.favs.filter(x => x !== id) : [...st.favs, id]; store.set('favs', st.favs); render(); }
     else if (b.dataset.i != null && b.closest('#lvl')) { st.level = +b.dataset.i; store.set('level', st.level); render(); }
     else if (b.dataset.del != null) { st.quiver.splice(+b.dataset.del, 1); store.set('quiver', st.quiver); render(); }
+    else if (b.dataset.tday != null) { st.tday = +b.dataset.tday; const id = location.hash.slice(6), sp = SPOTS.find(s => s.id === id); if (sp && st.data[id]) $('#tidebox').innerHTML = tideBlock(sp, st.data[id]); }
     else if (b.id === 'inst' && installEvt) { installEvt.prompt(); installEvt = null; render(); }
     else if (b.id === 'prm' && TH.admin) { if (!st.rmArm) { st.rmArm = true; render(); } else publish({}, t().adm.removed); }
     else if (b.id === 'chkey' && TH.admin) { store.set('adminKey', ''); st.msg = null; render(); }
@@ -795,7 +805,7 @@ if (typeof window !== 'undefined') {
   });
   document.addEventListener('input', e => {
     if (TH.admin && e.target.closest('#promof')) { st.draft = st.draft || {}; st.draft[e.target.id] = e.target.value; } });
-  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { st.tday = 0; render(); window.scrollTo(0, 0); });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.stamp && Date.now() - st.stamp > 45 * 60e3) load(true); });
   try { if (!TH.preview && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
