@@ -122,7 +122,7 @@ const VSG = (() => {
       why:{small:'Small and soft: float and glide win.',mush:'Weak, lumpy waves: you need volume to get going.',fun:'Fun size and clean: something that turns.',
         size:'Solid and clean: a performance board.',big:'Big and powerful: more length to paddle in early.',huge:'Serious size: a gun to get in and hold your line.',learn:'Learning size: wide, soft and stable.'},
       warn:{beg:'Big for your level. Stay in the whitewater or pick a sheltered spot.',int:'Bigger than your comfort zone. Know your exit and watch the rips.',adv:'Heavy conditions. Only if you know this break.'},
-      news:'News', newsEmpty:'Nothing posted right now.', promo:'Featured',
+      news:'News', newsEmpty:'Nothing posted right now.', shTitle:'Share the app', shText:'Show this code to a friend so they can scan it, or copy the link and send it.', shCopy:'Copy link', shCopied:'Link copied', shSend:'Send…', promo:'Featured',
       adm:{title:'Your promotion', hint:'Whatever you post here replaces the current one for everyone.', tEn:'Title (English)', bEn:'Message (English)', tEs:'Title (Spanish, optional)', bEs:'Message (Spanish, optional)',
         post:'Post', remove:'Remove promotion', saving:'Posting…', posted:'Posted. Customers will see it within about 10 minutes.', removed:'Removed. Customers will stop seeing it within about 10 minutes.',
         need:'Add a title or a message first.', confirmRm:'Tap again to remove it', setup:'Owner setup', keyHint:'One-time setup: paste the key you were given. It stays on this phone only.', key:'Key', saveKey:'Save key', keySaved:'Key saved on this phone.', keyType:'That isn’t the right kind of key. Use a fine-grained key (it starts with github_pat_).',
@@ -151,7 +151,7 @@ const VSG = (() => {
       why:{small:'Pequeño y suave: gana la flotación.',mush:'Olas flojas y picadas: necesitás volumen para arrancar.',fun:'Buen tamaño y limpio: algo que gire.',
         size:'Sólido y limpio: una tabla de performance.',big:'Grande y potente: más largo para remar temprano.',huge:'Tamaño serio: un gun para entrar y aguantar la línea.',learn:'Tamaño para aprender: ancha, suave y estable.'},
       warn:{beg:'Grande para tu nivel. Quedate en la espuma o buscá una playa protegida.',int:'Más grande que tu zona de confort. Conocé tu salida y cuidado con las corrientes.',adv:'Condiciones pesadas. Solo si conocés esta ola.'},
-      news:'Noticias', newsEmpty:'No hay nada publicado por ahora.', promo:'Destacado',
+      news:'Noticias', newsEmpty:'No hay nada publicado por ahora.', shTitle:'Comparte la app', shText:'Muéstrale este código a un amigo para que lo escanee, o copia el enlace y envíaselo.', shCopy:'Copiar enlace', shCopied:'Enlace copiado', shSend:'Enviar…', promo:'Destacado',
       adm:{title:'Tu promoción', hint:'Lo que publiques acá reemplaza la promoción actual para todos.', tEn:'Título (inglés)', bEn:'Mensaje (inglés)', tEs:'Título (español, opcional)', bEs:'Mensaje (español, opcional)',
         post:'Publicar', remove:'Quitar promoción', saving:'Publicando…', posted:'Publicado. Los clientes lo verán en unos 10 minutos.', removed:'Quitado. Los clientes dejarán de verlo en unos 10 minutos.',
         need:'Agregá un título o un mensaje primero.', confirmRm:'Tocá de nuevo para quitarla', setup:'Configuración del dueño', keyHint:'Configuración única: pegá la clave que te dieron. Se guarda solo en este teléfono.', key:'Clave', saveKey:'Guardar clave', keySaved:'Clave guardada en este teléfono.', keyType:'Ese no es el tipo de clave correcto. Usá una clave fine-grained (empieza con github_pat_).',
@@ -706,7 +706,16 @@ if (typeof window !== 'undefined') {
     const c = ctaFor();
     let o = c ? ctaCard(c) : '';
     if (TH.admin) return vAdmin(); // owner sees the form first; the order card is for customers
-    return o + `<h2 class="sec" style="margin-top:4px">${esc(L.news)}</h2>${st.promo ? promoCard(st.promo) : `<p class="empty">${esc(L.newsEmpty)}</p>`}`;
+    return o + `<h2 class="sec" style="margin-top:4px">${esc(L.news)}</h2>${st.promo ? promoCard(st.promo) : `<p class="empty">${esc(L.newsEmpty)}</p>`}` + shareCard();
+  }
+  // Share block at the very end of the Promo tab: QR to scan off the screen, plus the link to copy or send.
+  function shareCard() {
+    const L = t(), u = TH.share; if (!u) return '';
+    return `<h2 class="sec">${esc(L.shTitle)}</h2><div class="card share"><p class="note">${esc(L.shText)}</p>
+      <img class="qr" src="${esc(TH.shareQr || 'share-qr.svg')}" alt="QR code: ${esc(u)}" width="220" height="220">
+      <input id="shurl" readonly value="${esc(u)}" aria-label="Link">
+      <div class="nogo-a"><button class="btn pri" type="button" id="shcopy">${esc(st.copied ? L.shCopied : L.shCopy)}</button>
+      ${navigator.share ? `<button class="btn" type="button" id="shsend">${esc(L.shSend)}</button>` : ''}</div></div>`;
   }
 
   // ---------- owner app: one promotion slot, saved to promo.json in the GitHub repo ----------
@@ -780,6 +789,10 @@ if (typeof window !== 'undefined') {
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'shcopy') { const u = TH.share, done = () => { st.copied = true; b.textContent = t().shCopied; setTimeout(() => { st.copied = false; const x = $('#shcopy'); if (x) x.textContent = t().shCopy; }, 2500); };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(u).then(done, () => { const i = $('#shurl'); i.focus(); i.select(); });
+      else { const i = $('#shurl'); i.focus(); i.select(); try { document.execCommand('copy'); done(); } catch (_) {} } return; }
+    if (b.id === 'shsend') { navigator.share({ title: document.title, url: TH.share }).catch(() => {}); return; }
     if (b.id === 'l-en' || b.id === 'l-es') { st.lang = b.id.slice(2); store.set('lang', st.lang); render(); }
     else if (b.id === 'u-ft' || b.id === 'u-m') { st.units = b.id.slice(2); store.set('units', st.units); render(); }
     else if (b.id === 'star') { const id = location.hash.slice(6); st.favs = st.favs.includes(id) ? st.favs.filter(x => x !== id) : [...st.favs, id]; store.set('favs', st.favs); render(); }

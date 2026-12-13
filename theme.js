@@ -54,5 +54,6 @@ window.THEME = {
  "promoSrc": {
   "repo": "pizzashop-promo",
   "file": "promo.json"
- }
+ },
+ "share": "https://cr8on1.github.io/pizzashop-surf-report/"
 };
