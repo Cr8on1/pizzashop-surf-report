@@ -1,0 +1,46 @@
+/* The Pizza Shop theme, from pizzajaco.com: cream with gold wavy lines, their badge logo, charcoal cards and buttons with cream text,
+   logo red accents, peach sunrise glow. Teko (light, letter-spaced caps, like their headings) + Raleway body. */
+@font-face{font-family:"Teko";font-weight:300;font-display:swap;src:url(fonts/teko-300.woff2) format("woff2")}
+@font-face{font-family:"Teko";font-weight:500;font-display:swap;src:url(fonts/teko-500.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:400;font-display:swap;src:url(fonts/raleway-400.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:700;font-display:swap;src:url(fonts/raleway-700.woff2) format("woff2")}
+:root{--bg:light-dark(#fcf9ea,#1e1c19);--card:light-dark(#fffdf4,#292622);--ink:light-dark(#333333,#f2f2da);--mute:light-dark(#77756c,#a8a597);--line:light-dark(#ece5cc,#3a3631);
+  --accent:#b4222a;--accent2:#b4222a;--on-accent:#fcf9ea;--gold:#c9a24f;--char:#333333;
+  --hdr-bg:light-dark(#fcf9ea,#1e1c19);--hdr-ink:light-dark(#2f2f2f,#f2f2da);--hero-bg:#2f2f2f;--hero-ink:#fcf9ea;--book-bg:#2f2f2f;--book-ink:#fcf9ea;
+  --head:"Teko","Oswald",system-ui,sans-serif;--body:"Raleway",system-ui,sans-serif}
+nav.tabs a[aria-current=page],.back{color:light-dark(#b4222a,#ffcc99)}
+body{line-height:1.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 11 Q15 3 30 11 T60 11 T90 11 T120 11' fill='none' stroke='%23c9a24f' stroke-opacity='.2' stroke-width='1.2'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:500;text-transform:uppercase;letter-spacing:.04em;line-height:.95}
+header{border-bottom:3px solid var(--gold)}
+header h1{font-size:34px;white-space:nowrap;color:light-dark(#393939,#fcf9ea);font-weight:500;letter-spacing:.08em}
+header .logo{width:56px;height:56px}header .logo img{width:100%;height:100%;display:block}
+header .tt span{font-family:var(--head);font-weight:300;font-size:17px;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;opacity:1;color:var(--mute)}
+header .tog{border-color:var(--line)}
+header .togs{flex-direction:column;gap:6px}header .tog button{min-height:36px;padding:4px 11px}
+.sec{font-size:34px;font-weight:300;letter-spacing:.1em;color:light-dark(#393939,#f2f2da);margin:26px 0 6px;border-left:0;padding-left:0;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q5 1 10 5 T20 5 T30 5 T40 5' fill='none' stroke='%23c9a24f' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center}
+h3.sec{font-size:24px!important;color:var(--mute)}
+.hero{border-radius:18px}
+.hero::before{content:"";position:absolute;right:-62px;top:-62px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffcc99 0 26%,#ffcc9955 27%,transparent 62%);opacity:.9}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;opacity:.75;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9a24f' stroke-width='1.5'%3E%3Cpath d='M0 20 Q25 8 50 20 T100 20 T150 20 T200 20 T250 20 T300 20 T350 20 T400 20' opacity='.35'/%3E%3Cpath d='M0 38 Q25 26 50 38 T100 38 T150 38 T200 38 T250 38 T300 38 T350 38 T400 38' opacity='.55'/%3E%3Cpath d='M0 56 Q25 44 50 56 T100 56 T150 56 T200 56 T250 56 T300 56 T350 56 T400 56' opacity='.8'/%3E%3C/g%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+.hero h2{font-size:42px}
+.hero .big small{font-family:var(--head);font-size:30px;font-weight:300}
+.hero .row b{font-family:var(--head);font-weight:300;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
+.hero .lvltag{color:#ffcc99}
+.list .nm{font-family:var(--head);font-size:25px;font-weight:500;line-height:1;text-transform:uppercase;letter-spacing:.03em}
+.ann .tag{font-family:var(--head);font-size:18px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.back{font-family:var(--head);font-size:22px;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.board h3{font-size:38px}
+.nogo h3{font-size:32px}
+.days .d>span:first-child{font-family:var(--head);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
+.kv b{font-family:var(--head);font-weight:300;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.qv .b b{font-family:var(--head);font-weight:500;font-size:24px;letter-spacing:.03em;text-transform:uppercase}
+.btn.pri{font-family:var(--head);font-weight:500;font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px;background:light-dark(#333,#f2f2da);color:light-dark(#f2f2da,#333);border-color:light-dark(#333,#f2f2da)}
+.nogo .btn.pri{background:var(--accent2);color:#fcf9ea;border-color:var(--accent2)}
+.book h3{font-size:38px}
+.book::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ffcc9966 0 30%,transparent 65%)}
+.book .btn.pri{background:#b4222a;color:#fcf9ea;border-color:#b4222a}
+.book{border-top:4px solid var(--gold)}.book .tel{font-family:var(--head);font-weight:500;font-size:44px;letter-spacing:.06em;color:#ffcc99}.book .tel small{font-family:var(--body);letter-spacing:0;color:#fcf9ea}
+.book p{font-size:17px}
+nav.tabs{border-top:3px solid var(--gold)}
+nav.tabs a span{font-family:var(--head);font-size:17px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
