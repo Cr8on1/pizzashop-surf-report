@@ -116,7 +116,7 @@ const VSG = (() => {
       conf:['Looking likely','Possible','Early sign'], alertT:'Swell on the way', alertTxt:'{p}s {dir} swell, around {z} at {s}, from {day}.', noWatch:'No long-range data right now.', watchHere:'Swell watch', keyQ:'What the colors mean', keyTxt:'Bar length is wave size. Color is the rating: size for this break, period, wind and tide. Each day shows its best daylight hour.', firstLight:'First light', lastLight:'Last light', airT:'Air', uvLvl:['low','moderate','high','very high','extreme'], uvTip:'SPF 50', energy:'Wave power', energyNote:'Offshore swell energy (estimate). Higher means more push in the waves.',
       eLvl:['Weak','Moderate','Solid','Strong','Heavy'], per:'Period',
       boardFor:'Board for today', ideal:'Best fit', fromQuiver:'From your quiver', addBoards:'Add your boards in My quiver for a pick from what you own.',
-      level:'Your level', lv:['Beginner','Intermediate','Advanced','Expert'], quiverTitle:'My boards', add:'Add', len:'Length (e.g. 6\'2")', none:'No boards yet.', remove:'Remove',
+      level:'Your level', lv:['Beginner','Intermediate','Advanced','Expert'], quiverTitle:'My boards', add:'Add', len:'Length', noLen:'Length: not sure', none:'No boards yet.', remove:'Remove',
       quiverNote:'Your level and boards stay on this phone only.',
       bt:{soft:'Soft-top',long:'Longboard',mid:'Mid-length',fish:'Fish',short:'Shortboard',step:'Step-up',gun:'Gun'},
       why:{small:'Small and soft: float and glide win.',mush:'Weak, lumpy waves: you need volume to get going.',fun:'Fun size and clean: something that turns.',
@@ -145,7 +145,7 @@ const VSG = (() => {
       conf:['Se ve probable','Posible','Primera señal'], alertT:'Viene swell', alertTxt:'Swell del {dir} de {p}s, cerca de {z} en {s}, desde el {day}.', noWatch:'No hay datos de largo plazo por ahora.', watchHere:'Vigilancia de swell', keyQ:'Qué significan los colores', keyTxt:'El largo de la barra es el tamaño de la ola. El color es la calificación: tamaño para esta playa, período, viento y marea. Cada día muestra su mejor hora con luz.', firstLight:'Primera luz', lastLight:'Última luz', airT:'Aire', uvLvl:['bajo','moderado','alto','muy alto','extremo'], uvTip:'SPF 50', energy:'Potencia de ola', energyNote:'Energía del swell mar adentro (estimada). Más alta significa olas con más empuje.',
       eLvl:['Débil','Moderada','Sólida','Fuerte','Pesada'], per:'Período',
       boardFor:'Tabla para hoy', ideal:'La ideal', fromQuiver:'De tus tablas', addBoards:'Agregá tus tablas en Mis tablas para elegir entre las que tenés.',
-      level:'Tu nivel', lv:['Principiante','Intermedio','Avanzado','Experto'], quiverTitle:'Mis tablas', add:'Agregar', len:'Largo (ej. 6\'2")', none:'Todavía no hay tablas.', remove:'Quitar',
+      level:'Tu nivel', lv:['Principiante','Intermedio','Avanzado','Experto'], quiverTitle:'Mis tablas', add:'Agregar', len:'Largo', noLen:'Largo: no sé', none:'Todavía no hay tablas.', remove:'Quitar',
       quiverNote:'Tu nivel y tus tablas se guardan solo en este teléfono.',
       bt:{soft:'Softboard',long:'Longboard',mid:'Mid-length',fish:'Fish',short:'Shortboard',step:'Step-up',gun:'Gun'},
       why:{small:'Pequeño y suave: gana la flotación.',mush:'Olas flojas y picadas: necesitás volumen para arrancar.',fun:'Buen tamaño y limpio: algo que gire.',
@@ -393,6 +393,11 @@ if (typeof window !== 'undefined') {
   const tmp = c => c == null ? '–' : st.units === 'm' ? `${c.toFixed(1)}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
   const sw = (h) => st.units === 'm' ? `${h.toFixed(1)} m` : `${(h * FT).toFixed(1)} ft`;
   const hm = s => s ? s.slice(11, 16) : '–';
+  // Board lengths offered per type, in inches: [shortest, longest, usual]. One-inch steps.
+  const LENS = { soft: [60, 120, 96], long: [102, 144, 108], mid: [80, 102, 90], fish: [58, 78, 68], short: [60, 82, 72], step: [72, 90, 78], gun: [82, 132, 90] };
+  const ftIn = n => `${Math.floor(n / 12)}'${n % 12}"`;
+  const lenOpts = type => { const [lo, hi, u] = LENS[type] || LENS.soft; let o = `<option value="">${esc(t().noLen)}</option>`;
+    for (let n = lo; n <= hi; n++) o += `<option value="${esc(ftIn(n))}"${n === u ? ' selected' : ''}>${ftIn(n)}</option>`; return o; };
   const ymd = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
   const dShort = d => new Intl.DateTimeFormat(st.lang, { month: 'short', day: 'numeric' }).format(ymd(d)).replace('.', '');
   const dFull = d => new Intl.DateTimeFormat(st.lang, { weekday: 'long', month: 'short', day: 'numeric' }).format(ymd(d)).replace('.', '');
@@ -699,7 +704,7 @@ if (typeof window !== 'undefined') {
     return `<h2 class="sec" style="margin-top:4px">${esc(L.level)}</h2><div class="seg" id="lvl">${L.lv.map((x, i) => `<button data-i="${i}" aria-pressed="${st.level === i}">${esc(x)}</button>`).join('')}</div>
       <h2 class="sec">${esc(L.quiverTitle)}</h2><div class="qv">${st.quiver.length ? st.quiver.map((b, i) => `<div class="b"><span><b>${esc(L.bt[b.type])}</b> ${esc(b.len || '')}</span><button class="btn" data-del="${i}">${esc(L.remove)}</button></div>`).join('') : `<p class="empty">${esc(L.none)}</p>`}</div>
       <form class="form" id="addf"><select id="btype" aria-label="Type">${BOARDS.map(b => `<option value="${b}">${esc(L.bt[b])}</option>`).join('')}</select>
-      <input id="blen" maxlength="12" placeholder="${esc(L.len)}" aria-label="${esc(L.len)}"><button class="btn pri" type="submit">${esc(L.add)}</button></form>
+      <select id="blen" aria-label="${esc(L.len)}">${lenOpts('soft')}</select><button class="btn pri" type="submit">${esc(L.add)}</button></form>
       <p class="note">${esc(L.quiverNote)}</p>`;
   }
 
@@ -817,9 +822,10 @@ if (typeof window !== 'undefined') {
       publish(obj, t().adm.posted); return;
     }
     if (e.target.id !== 'addf') return; e.preventDefault();
-    const type = $('#btype').value, len = $('#blen').value.trim().slice(0, 12);
+    const type = $('#btype').value, len = String($('#blen').value || '').trim().slice(0, 12);
     if (BOARDS.includes(type)) { st.quiver.push({ type, len }); store.set('quiver', st.quiver); render(); }
   });
+  document.addEventListener('change', e => { if (e.target.id === 'btype') $('#blen').innerHTML = lenOpts(e.target.value); });
   document.addEventListener('input', e => {
     if (TH.admin && e.target.closest('#promof')) { st.draft = st.draft || {}; st.draft[e.target.id] = e.target.value; } });
   window.addEventListener('hashchange', () => { st.tday = 0; render(); window.scrollTo(0, 0); });
