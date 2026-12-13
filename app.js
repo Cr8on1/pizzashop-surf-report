@@ -168,6 +168,8 @@ const VSG = (() => {
 
   const angDiff = (a, b) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); return d; };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  // Epic only from this far into a break's size range (0 = its min, 1 = its max). Jacó (2-7 ft): 4 ft. Hermosa (3-12 ft): about 6.5 ft.
+  const EPIC_POS = 0.4;
 
   // Komar & Gaughan (1972): Hb = 0.39 g^(1/5) (T H0^2)^(2/5), applied per swell train,
   // with H0 reduced by how squarely the swell hits the break.
@@ -217,13 +219,18 @@ const VSG = (() => {
   function rating(spot, s, ws, wspd, tide, period) {
     const f = s.mid * FT;
     if (f < 1) return 0;
-    let r = f < spot.min * 0.6 ? 1 : f < spot.min ? 1.6 : f <= spot.max ? 3 : 2;
-    if (f >= spot.min && f <= spot.max && f > (spot.min + spot.max) / 2) r += 0.3;
+    // Size sets the base: below the break's range is at most Fair; inside it, the rating climbs from
+    // Fair at the bottom to Good-plus by halfway (pos = 0.5). Clean conditions add on top.
+    const pos = (f - spot.min) / (spot.max - spot.min);
+    let r = f < spot.min * 0.6 ? 1 : f < spot.min ? 1.6 : f <= spot.max ? 2 + 1.5 * clamp(pos / 0.5, 0, 1) : 2;
     if (period >= 13) r += 0.6; else if (period < 9) r -= 0.6;
     const wp = { glassy: 1, off: 0.8, xoff: 0.3, cross: -0.6, xon: -1.2, on: -1.8 }[ws] ?? 0;
     r += wp < 0 && wspd < 8 ? wp / 2 : wp;
     if (tide) r += tide.pos >= spot.tide[0] - 0.05 && tide.pos <= spot.tide[1] + 0.05 ? 0.3 : -0.5;
-    return r < 2 ? 1 : r < 3.5 ? 2 : r < 4.5 ? 3 : 4; // 1 Poor, 2 Fair, 3 Good, 4 Epic (0 = Flat, above)
+    let out = r < 2 ? 1 : r < 3.5 ? 2 : r < 4.5 ? 3 : 4; // 1 Poor, 2 Fair, 3 Good, 4 Epic (0 = Flat, above)
+    if (f < spot.min) out = Math.min(out, 2); // under the break's working size: never better than Fair
+    if (pos < EPIC_POS) out = Math.min(out, 3); // Epic needs real size for the break, not just clean conditions
+    return out;
   }
 
   // Board suggestion: ideal type for the size, the wave and the surfer, then the closest board they own.
@@ -525,7 +532,7 @@ if (typeof window !== 'undefined') {
     return days.map(dd => {
       const hs = d.hours.filter(x => x.d === dd && daylight(x)); if (!hs.length) return '';
       const best = hs.reduce((a, b) => b.r > a.r || (b.r === a.r && b.s.hi > a.s.hi) ? b : a);
-      const lo = Math.min(...hs.map(x => x.s.lo)), hi = Math.max(...hs.map(x => x.s.hi)), open = st.dopen === dd;
+      const lo = best.s.lo, hi = best.s.hi, open = st.dopen === dd; // size of the same hour that sets the color
       return `<button type="button" class="d${open ? ' open' : ''}" data-day="${esc(dd)}" aria-expanded="${open}"><span class="dl${dd < h.d ? ' past' : ''}">${esc(dd === h.d ? L.today : dd < h.d ? L.yesterday : dayName(dd))}<small>${esc(dShort(dd))}</small></span><div class="track"><div class="fill r${best.r}" style="width:${Math.max(6, hi / maxHi * 100).toFixed(0)}%"></div></div>
         <span class="num" style="text-align:end">${ht(lo, hi)} ${hu()} <i class="chev">${open ? '▴' : '▾'}</i></span><span></span><small class="note">${best.s.lead ? `${esc(L.swell)} ${Math.round(best.s.lead.t)}s ${compass(best.s.lead.d)}` : ''}</small></button>${open ? dayPanel(spot, d, dd, best, hs) : ''}`;
     }).join('');
