@@ -378,7 +378,7 @@ if (typeof window !== 'undefined') {
   const st = {
     lang: store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'),
     units: store.get('units', 'ft'), favs: store.get('favs', ['jaco', 'hermosa']), level: store.get('level', 2), quiver: store.get('quiver', []),
-    tday: 0, data: null, demo: false, stamp: null, offline: false, promo: null, err: null, msg: null, busy: false, rmArm: false,
+    ropen: store.get('ropen', []), tday: 0, data: null, demo: false, stamp: null, offline: false, promo: null, err: null, msg: null, busy: false, rmArm: false,
   };
   const t = () => T[st.lang];
   const nm = v => typeof v === 'string' ? v : v[st.lang];
@@ -609,7 +609,8 @@ if (typeof window !== 'undefined') {
     h += `<h2 class="sec">${esc(L.all)}</h2>`;
     for (const [r, label] of REGIONS) {
       const ss = SPOTS.filter(s => s.r === r && D[s.id]);
-      h += `<h3 class="sec" style="margin-top:14px;font-size:14px">${esc(nm(label))}</h3><div class="list">${ss.map(spotRow).join('')}</div>`;
+      if (!ss.length) continue;
+      h += `<details class="reg" data-reg="${esc(r)}"${st.ropen.includes(r) ? ' open' : ''}><summary><span>${esc(nm(label))}</span><small>${ss.length}</small><i class="chev" aria-hidden="true">▾</i></summary><div class="list">${ss.map(spotRow).join('')}</div></details>`;
     }
     return h + footer();
   }
@@ -847,6 +848,9 @@ if (typeof window !== 'undefined') {
     if (BOARDS.includes(type)) { st.quiver.push({ type, len }); store.set('quiver', st.quiver); render(); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'btype') $('#blen').innerHTML = lenOpts(e.target.value); });
+  // Remember which region dropdowns are open, so a refresh or language switch doesn't fold them back up.
+  document.addEventListener('toggle', e => { const r = e.target.dataset?.reg; if (r == null) return;
+    st.ropen = st.ropen.filter(x => x !== r).concat(e.target.open ? [r] : []); store.set('ropen', st.ropen); }, true);
   document.addEventListener('input', e => {
     if (TH.admin && e.target.closest('#promof')) { st.draft = st.draft || {}; st.draft[e.target.id] = e.target.value; } });
   window.addEventListener('hashchange', () => { st.tday = 0; st.dopen = null; render(); window.scrollTo(0, 0); });
