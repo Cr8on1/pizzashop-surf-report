@@ -527,7 +527,7 @@ if (typeof window !== 'undefined') {
   }
 
   function promoCard(p, short) {
-    const L = t(), x = Object.assign({}, p.en, Object.fromEntries(Object.entries(p[st.lang] || {}).filter(([, v]) => v)));
+    const L = t(), o = st.lang === 'en' ? 'es' : 'en', x = { title: p[st.lang]?.title || p[o]?.title || '', body: p[st.lang]?.body || p[o]?.body || '' };
     return `<article class="card ann"><div class="tag">${esc(L.promo)}</div>${x.title ? `<h3>${esc(x.title)}</h3>` : ''}${x.body && !short ? `<p>${esc(x.body)}</p>` : ''}${short && !x.title && x.body ? `<p>${esc(x.body.slice(0, 90))}${x.body.length > 90 ? '…' : ''}</p>` : ''}</article>`;
   }
 
