@@ -112,7 +112,7 @@ const VSG = (() => {
         int:'{s} is for advanced surfers: heavy, hollow waves and strong rips. Build up at mellower breaks first.',
         big:'At {z} today, {s} is past your level. Sit this one out or pick a smaller break.'},
       tryAlt:'Try instead', lvlTag:['', 'Not for beginners', 'Advanced only'],
-      gusts:'gusts', swells:'Swells', bestTide:'Best tide', bestSwell:'Best swell', bestWind:'Best wind', worksAt:'Works at', tl:['Low','Mid','High'], tlTo:'to', allTides:'All tides', bestToday:'Best tide today', noneToday:'Not in daylight today', bestNote:'Shaded on the chart', watch:'Swell watch', watchNote:'Days 8 to 16, swell only. An early look from the long-range wave model: it often changes, so check again as it gets closer.',
+      gusts:'gusts', swells:'Swells', bestTide:'Best tide', bestSwell:'Best swell', bestWind:'Best wind', worksAt:'Works at', tl:['Low','Mid','High'], tlTo:'to', allTides:'All tides', bestToday:'Best tide today', noneToday:'Not in daylight today', bestNote:'Shaded on the chart', watch:'Swell watch', watchNote:'Days 8 to 16. Colors use the same ratings, from the swell alone: wind and tide can’t be forecast this far out. An early look that often changes, so check again as it gets closer.',
       conf:['Looking likely','Possible','Early sign'], alertT:'Swell on the way', alertTxt:'{p}s {dir} swell, around {z} at {s}, from {day}.', noWatch:'No long-range data right now.', watchHere:'Swell watch', keyQ:'What the colors mean', keyTxt:'Bar length is wave size. Color is the rating: size for this break, period, wind and tide. Each day shows its best daylight hour.', firstLight:'First light', lastLight:'Last light', airT:'Air', uvLvl:['low','moderate','high','very high','extreme'], uvTip:'SPF 50', energy:'Wave power', energyNote:'Offshore swell energy (estimate). Higher means more push in the waves.',
       eLvl:['Weak','Moderate','Solid','Strong','Heavy'], per:'Period',
       boardFor:'Board for today', ideal:'Best fit', fromQuiver:'From your quiver', addBoards:'Add your boards in My quiver for a pick from what you own.',
@@ -141,7 +141,7 @@ const VSG = (() => {
         int:'{s} es para surfistas avanzados: olas pesadas y tuberas con corrientes fuertes. Agarrá experiencia en playas más tranquilas primero.',
         big:'Con {z} hoy, {s} pasa tu nivel. Mejor no entrar o buscá una playa más pequeña.'},
       tryAlt:'Probá mejor', lvlTag:['', 'No para principiantes', 'Solo avanzados'],
-      gusts:'ráfagas', swells:'Swells', bestTide:'Mejor marea', bestSwell:'Mejor swell', bestWind:'Mejor viento', worksAt:'Funciona con', tl:['Baja','Media','Alta'], tlTo:'a', allTides:'Todas las mareas', bestToday:'Mejor marea hoy', noneToday:'No hay con luz hoy', bestNote:'Sombreado en el gráfico', watch:'Vigilancia de swell', watchNote:'Días 8 a 16, solo swell. Un primer vistazo del modelo de olas de largo plazo: cambia seguido, revisalo de nuevo cuando se acerque.',
+      gusts:'ráfagas', swells:'Swells', bestTide:'Mejor marea', bestSwell:'Mejor swell', bestWind:'Mejor viento', worksAt:'Funciona con', tl:['Baja','Media','Alta'], tlTo:'a', allTides:'Todas las mareas', bestToday:'Mejor marea hoy', noneToday:'No hay con luz hoy', bestNote:'Sombreado en el gráfico', watch:'Vigilancia de swell', watchNote:'Días 8 a 16. Los colores usan las mismas calificaciones, solo con el swell: el viento y la marea no se pueden pronosticar tan lejos. Un primer vistazo que cambia seguido, revisalo de nuevo cuando se acerque.',
       conf:['Se ve probable','Posible','Primera señal'], alertT:'Viene swell', alertTxt:'Swell del {dir} de {p}s, cerca de {z} en {s}, desde el {day}.', noWatch:'No hay datos de largo plazo por ahora.', watchHere:'Vigilancia de swell', keyQ:'Qué significan los colores', keyTxt:'El largo de la barra es el tamaño de la ola. El color es la calificación: tamaño para esta playa, período, viento y marea. Cada día muestra su mejor hora con luz.', firstLight:'Primera luz', lastLight:'Última luz', airT:'Aire', uvLvl:['bajo','moderado','alto','muy alto','extremo'], uvTip:'SPF 50', energy:'Potencia de ola', energyNote:'Energía del swell mar adentro (estimada). Más alta significa olas con más empuje.',
       eLvl:['Débil','Moderada','Sólida','Fuerte','Pesada'], per:'Período',
       boardFor:'Tabla para hoy', ideal:'La ideal', fromQuiver:'De tus tablas', addBoards:'Agregá tus tablas en Mis tablas para elegir entre las que tenés.',
@@ -289,7 +289,8 @@ const VSG = (() => {
       ];
       const s = surf(spot, comps), d = t.slice(0, 10);
       if (!(s.mid >= 0)) return;
-      if (!days[d] || s.mid > days[d].s.mid) days[d] = { d, s, lead: s.lead };
+      const r = rating(spot, s, null, 0, null, s.lead ? s.lead.t : 0);
+      if (!days[d] || r > days[d].r || (r === days[d].r && s.mid > days[d].s.mid)) days[d] = { d, s, lead: s.lead, r };
     });
     return Object.values(days).sort((a, b) => a.d.localeCompare(b.d));
   }
@@ -554,7 +555,7 @@ if (typeof window !== 'undefined') {
     const far = (d.long || []).filter(x => daysAhead(x.d) >= 7);
     if (!far.length) return `<p class="note">${esc(L.noWatch)}</p>`;
     const mx = Math.max(...far.map(x => x.s.hi), 0.3), big = new Set(swellEvents(spot, d.long, today).flatMap(e => far.filter(x => x.d >= e.start && x.d <= e.end).map(x => x.d)));
-    return `<div class="card days watch">${far.map(x => `<div class="d${big.has(x.d) ? ' big' : ''}"><span>${esc(dayName(x.d))} ${+x.d.slice(8)}</span><div class="track"><div class="fill" style="width:${Math.max(6, x.s.hi / mx * 100).toFixed(0)}%"></div></div>
+    return `<div class="card days watch">${far.map(x => `<div class="d${big.has(x.d) ? ' big' : ''}"><span>${esc(dayName(x.d))} ${+x.d.slice(8)}</span><div class="track"><div class="fill r${x.r}" style="width:${Math.max(6, x.s.hi / mx * 100).toFixed(0)}%"></div></div>
       <span class="num" style="text-align:end">${ht(x.s.lo, x.s.hi)} ${hu()}</span><span></span><small class="note">${x.lead ? `${Math.round(x.lead.t)}s ${compass(x.lead.d)}` : ''}${big.has(x.d) ? ' · ' + esc(L.conf[confIdx(x.d)]) : ''}</small></div>`).join('')}</div><p class="note">${esc(L.watchNote)}</p>`;
   }
 
