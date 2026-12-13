@@ -50,3 +50,5 @@ h3.sec{font-size:24px!important;color:var(--mute)}
 .book p{font-size:17px}
 nav.tabs{border-top:3px solid var(--gold)}
 nav.tabs a span{font-family:var(--head);font-size:17px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+
+@supports not (color: light-dark(#000, #fff)) { :root { --bg:#f3f6fb;--card:#fff;--ink:#0d1020;--mute:#5a6275;--line:#e0e6f0;--watch:#4f6277;--bg:#fcf9ea;--card:#fffdf4;--ink:#333333;--mute:#77756c;--line:#ece5cc;--hdr-bg:#fcf9ea;--hdr-ink:#2f2f2f } @media (prefers-color-scheme: dark) { :root { --bg:#0b0e18;--card:#151b2c;--ink:#eef2fa;--mute:#9aa6bf;--line:#252e46;--watch:#9fb2c6;--bg:#1e1c19;--card:#292622;--ink:#f2f2da;--mute:#a8a597;--line:#3a3631;--hdr-bg:#1e1c19;--hdr-ink:#f2f2da } } }
