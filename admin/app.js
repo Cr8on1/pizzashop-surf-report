@@ -770,6 +770,15 @@ if (typeof window !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.stamp && Date.now() - st.stamp > 45 * 60e3) load(true); });
   try { if (!TH.preview && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 
+  // Full screen: the manifest asks for it, but an installed copy can keep an older setting for a while. So when the app
+  // is running installed but not yet full screen, the first tap hides the phone's top and bottom bars.
+  (() => {
+    const mm = q => window.matchMedia && matchMedia(q).matches;
+    if (TH.preview || mm('(display-mode: fullscreen)') || !mm('(display-mode: standalone)') || !document.documentElement.requestFullscreen) return;
+    const go = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); };
+    document.addEventListener('pointerup', go, { once: true });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') document.addEventListener('pointerup', go, { once: true }); });
+  })();
   render(); load(false); loadPromo();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !TH.admin) loadPromo(); });
 }
