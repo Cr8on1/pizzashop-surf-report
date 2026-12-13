@@ -393,6 +393,9 @@ if (typeof window !== 'undefined') {
   const tmp = c => c == null ? '–' : st.units === 'm' ? `${c.toFixed(1)}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
   const sw = (h) => st.units === 'm' ? `${h.toFixed(1)} m` : `${(h * FT).toFixed(1)} ft`;
   const hm = s => s ? s.slice(11, 16) : '–';
+  const ymd = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
+  const dShort = d => new Intl.DateTimeFormat(st.lang, { month: 'short', day: 'numeric' }).format(ymd(d)).replace('.', '');
+  const dFull = d => new Intl.DateTimeFormat(st.lang, { weekday: 'long', month: 'short', day: 'numeric' }).format(ymd(d)).replace('.', '');
   const dayName = (d, long) => { const [y, m, dd] = d.split('-').map(Number); return new Intl.DateTimeFormat(st.lang, { weekday: long ? 'long' : 'short' }).format(new Date(y, m - 1, dd)); };
   const compass = d => { const n = st.lang === 'es' ? ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'] : ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW']; return n[Math.round(((d % 360) + 360) % 360 / 22.5) % 16]; };
   const arrow = (from, col) => `<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(${(from + 180) % 360} 10 10)"><path d="M10 2l5 9h-3.5v7h-3v-7H5z" fill="${col || 'currentColor'}"/></g></svg>`;
@@ -512,6 +515,7 @@ if (typeof window !== 'undefined') {
   function heroCard(spot, d, link) {
     const i = nowIdx(d), h = d.hours[i], L = t();
     return `<${link ? `a href="#spot-${spot.id}"` : 'div'} class="hero">
+      <div class="when">${esc(L.today)} · ${esc(dFull(h.d))}</div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h2>${esc(spot.n)}</h2><div style="opacity:.85;font-size:14px">${esc(nm(REGIONS.find(r => r[0] === spot.r)[1]))}</div>${lvlTag(spot)}</div>
       ${link ? chip(h.r) : `<button class="star" id="star" aria-label="${esc(st.favs.includes(spot.id) ? L.unfav : L.fav)}">${st.favs.includes(spot.id) ? '★' : '☆'}</button>`}</div>
       <div class="big num">${ht(h.s.lo, h.s.hi)}<small>${hu()}</small></div>
@@ -667,7 +671,7 @@ if (typeof window !== 'undefined') {
         const hs = d.hours.filter(x => x.d === dd && daylight(x)); if (!hs.length) return '';
         const best = hs.reduce((a, b) => b.r > a.r || (b.r === a.r && b.s.hi > a.s.hi) ? b : a);
         const lo = Math.min(...hs.map(x => x.s.lo)), hi = Math.max(...hs.map(x => x.s.hi));
-        return `<div class="d"><span${dd < h.d ? ' class="past"' : ''}>${esc(dd === h.d ? L.today : dd < h.d ? L.yesterday : dayName(dd))}</span><div class="track"><div class="fill r${best.r}" style="width:${Math.max(6, hi / maxHi * 100).toFixed(0)}%"></div></div>
+        return `<div class="d"><span class="dl${dd < h.d ? ' past' : ''}">${esc(dd === h.d ? L.today : dd < h.d ? L.yesterday : dayName(dd))}<small>${esc(dShort(dd))}</small></span><div class="track"><div class="fill r${best.r}" style="width:${Math.max(6, hi / maxHi * 100).toFixed(0)}%"></div></div>
           <span class="num" style="text-align:end">${ht(lo, hi)} ${hu()}</span><span></span><small class="note">${best.s.lead ? `${esc(L.swell)} ${Math.round(best.s.lead.t)}s ${compass(best.s.lead.d)}` : ''}</small></div>`;
       }).join('')}</div>${colorKey()}
       <h2 class="sec">${esc(L.watch)}</h2>${watchCard(spot, d)}
