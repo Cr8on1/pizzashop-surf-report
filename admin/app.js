@@ -124,8 +124,8 @@ const VSG = (() => {
       warn:{beg:'Big for your level. Stay in the whitewater or pick a sheltered spot.',int:'Bigger than your comfort zone. Know your exit and watch the rips.',adv:'Heavy conditions. Only if you know this break.'},
       news:'News', newsEmpty:'Nothing posted right now.', promo:'Featured',
       adm:{title:'Your promotion', hint:'Whatever you post here replaces the current one for everyone.', tEn:'Title (English)', bEn:'Message (English)', tEs:'Title (Spanish, optional)', bEs:'Message (Spanish, optional)',
-        post:'Post', remove:'Remove promotion', saving:'Posting…', posted:'Posted. Customers will see it within a few minutes.', removed:'Removed. Customers will stop seeing it within a few minutes.',
-        need:'Add a title or a message first.', confirmRm:'Tap again to remove it', setup:'Owner setup', keyHint:'One-time setup: paste the key you were given. It stays on this phone only.', key:'Key', saveKey:'Save key', keySaved:'Key saved on this phone.',
+        post:'Post', remove:'Remove promotion', saving:'Posting…', posted:'Posted. Customers will see it within about 10 minutes.', removed:'Removed. Customers will stop seeing it within about 10 minutes.',
+        need:'Add a title or a message first.', confirmRm:'Tap again to remove it', setup:'Owner setup', keyHint:'One-time setup: paste the key you were given. It stays on this phone only.', key:'Key', saveKey:'Save key', keySaved:'Key saved on this phone.', keyType:'That isn’t the right kind of key. Use a fine-grained key (it starts with github_pat_).',
         changeKey:'Change key', e401:'The key wasn’t accepted. Ask for a new one.', e403:'This key can’t edit this app. Ask for a new one.', eNet:'Couldn’t reach GitHub. Check your connection and try again.', eOther:'Posting failed', preview:'Preview only: nothing is saved.', live:'Live now'}, updated:'Updated', offline:'Offline: showing the last forecast from',
       demo:'Sample data: this preview can’t reach the live forecast. Install the app from its own address to get real conditions.', loading:'Loading forecast…',
       fail:'Couldn’t load the forecast. Check your connection and pull to refresh.', retry:'Try again', install:'Install app',
@@ -153,8 +153,8 @@ const VSG = (() => {
       warn:{beg:'Grande para tu nivel. Quedate en la espuma o buscá una playa protegida.',int:'Más grande que tu zona de confort. Conocé tu salida y cuidado con las corrientes.',adv:'Condiciones pesadas. Solo si conocés esta ola.'},
       news:'Noticias', newsEmpty:'No hay nada publicado por ahora.', promo:'Destacado',
       adm:{title:'Tu promoción', hint:'Lo que publiques acá reemplaza la promoción actual para todos.', tEn:'Título (inglés)', bEn:'Mensaje (inglés)', tEs:'Título (español, opcional)', bEs:'Mensaje (español, opcional)',
-        post:'Publicar', remove:'Quitar promoción', saving:'Publicando…', posted:'Publicado. Los clientes lo verán en unos minutos.', removed:'Quitado. Los clientes dejarán de verlo en unos minutos.',
-        need:'Agregá un título o un mensaje primero.', confirmRm:'Tocá de nuevo para quitarla', setup:'Configuración del dueño', keyHint:'Configuración única: pegá la clave que te dieron. Se guarda solo en este teléfono.', key:'Clave', saveKey:'Guardar clave', keySaved:'Clave guardada en este teléfono.',
+        post:'Publicar', remove:'Quitar promoción', saving:'Publicando…', posted:'Publicado. Los clientes lo verán en unos 10 minutos.', removed:'Quitado. Los clientes dejarán de verlo en unos 10 minutos.',
+        need:'Agregá un título o un mensaje primero.', confirmRm:'Tocá de nuevo para quitarla', setup:'Configuración del dueño', keyHint:'Configuración única: pegá la clave que te dieron. Se guarda solo en este teléfono.', key:'Clave', saveKey:'Guardar clave', keySaved:'Clave guardada en este teléfono.', keyType:'Ese no es el tipo de clave correcto. Usá una clave fine-grained (empieza con github_pat_).',
         changeKey:'Cambiar clave', e401:'La clave no fue aceptada. Pedí una nueva.', e403:'Esta clave no puede editar esta app. Pedí una nueva.', eNet:'No se pudo conectar con GitHub. Revisá tu conexión e intentá de nuevo.', eOther:'No se pudo publicar', preview:'Solo vista previa: no se guarda nada.', live:'Publicado ahora'}, updated:'Actualizado', offline:'Sin conexión: pronóstico guardado de',
       demo:'Datos de ejemplo: esta vista previa no puede cargar el pronóstico en vivo. Instalá la app desde su propia dirección para ver condiciones reales.', loading:'Cargando pronóstico…',
       fail:'No se pudo cargar el pronóstico. Revisá tu conexión e intentá de nuevo.', retry:'Reintentar', install:'Instalar app',
@@ -365,6 +365,7 @@ const VSG = (() => {
 })();
 
 if (typeof window !== 'undefined') {
+  if (!(window.THEME || {}).preview && window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('framed'); }
   const { SPOTS, REGIONS, BOARDS, T, build, board, sample, sampleLong, FT, fit, twilightMin, buildLong, swellEvents } = VSG;
   const TH = window.THEME || {}, C = Object.assign({ accent: '#e6237a', tide: '#1f4fd1', now: '#e6237a' }, TH.colors || {});
   const $ = s => document.querySelector(s);
@@ -457,7 +458,7 @@ if (typeof window !== 'undefined') {
   // One featured promotion: { updated, en:{title,body}, es:{title,body} }, or {} when there is none.
   const okPromo = p => p && (p.en?.title || p.en?.body || p.es?.title || p.es?.body) ? p : null;
   async function loadPromo() {
-    try { st.promo = okPromo(TH.promo !== undefined ? TH.promo : await getJSON((TH.promoUrl || 'promo.json') + '?t=' + Date.now())); }
+    try { st.promo = okPromo(TH.promo !== undefined ? TH.promo : await getJSON((TH.promoUrl || (TH.promoSrc ? `/${TH.promoSrc.repo}/${TH.promoSrc.file || 'promo.json'}` : 'promo.json')) + '?t=' + Date.now())); }
     catch { st.promo = null; }
     dot(); render();
   }
@@ -684,17 +685,18 @@ if (typeof window !== 'undefined') {
       ${st.promo ? `<button class="btn" type="button" id="prm" ${st.busy ? 'disabled' : ''}>${esc(st.rmArm ? A.confirmRm : A.remove)}</button>` : ''}</div></form>${msg}
       ${TH.preview ? '' : `<p><button class="btn" type="button" id="chkey" style="min-height:36px;font-size:13px">${esc(A.changeKey)}</button></p>`}`;
   }
+  // The promo lives in its own small data repo (TH.promoSrc.repo), never the app's repo, so the owner's key
+  // can only change promo text and can't alter the app itself. The owner is read from the <owner>.github.io address.
   function ghTarget() {
-    // On GitHub Pages the address is <owner>.github.io/<repo>/admin/, so the repo is read from it.
-    const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i), seg = location.pathname.split('/').filter(Boolean);
-    if (m && seg.length) return { owner: m[1], repo: seg[0] };
-    return TH.gh || null;
+    const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i), src = TH.promoSrc || {};
+    if (m && src.repo) return { owner: m[1], repo: src.repo, file: src.file || 'promo.json' };
+    return TH.gh ? Object.assign({ file: 'promo.json' }, TH.gh) : null;
   }
   const b64 = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
   async function savePromo(obj) {
     if (TH.preview) return;
     const g = ghTarget(), key = store.get('adminKey', ''); if (!g || !key) throw new Error('403');
-    const url = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/promo.json`;
+    const url = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${encodeURIComponent(g.file)}`;
     const h = { Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
     let sha; const cur = await fetch(url, { headers: h, cache: 'no-store' });
     if (cur.ok) sha = (await cur.json()).sha; else if (cur.status !== 404) throw new Error(String(cur.status));
@@ -749,7 +751,7 @@ if (typeof window !== 'undefined') {
     else if (b.id === 'chkey' && TH.admin) { store.set('adminKey', ''); st.msg = null; render(); }
   });
   document.addEventListener('submit', e => {
-    if (TH.admin && e.target.id === 'keyf') { e.preventDefault(); const k = $('#akey').value.trim(); if (k) { store.set('adminKey', k); st.msg = ['ok', t().adm.keySaved]; render(); } return; }
+    if (TH.admin && e.target.id === 'keyf') { e.preventDefault(); const k = $('#akey').value.trim(); if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(k)) { st.msg = ['bad', t().adm.keyType]; render(); return; } store.set('adminKey', k); st.msg = ['ok', t().adm.keySaved]; render(); return; }
     if (TH.admin && e.target.id === 'promof') {
       e.preventDefault(); if (st.busy) return;
       const v = id => $('#' + id).value.trim();

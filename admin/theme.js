@@ -51,6 +51,9 @@ window.THEME = {
    "closed": "Hoy cerrado (lunes)"
   }
  },
- "admin": true,
- "promoUrl": "../promo.json"
+ "promoSrc": {
+  "repo": "pizzashop-promo",
+  "file": "promo.json"
+ },
+ "admin": true
 };

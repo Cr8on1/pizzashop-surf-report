@@ -50,5 +50,9 @@ window.THEME = {
    "today": "Hoy abierto",
    "closed": "Hoy cerrado (lunes)"
   }
+ },
+ "promoSrc": {
+  "repo": "pizzashop-promo",
+  "file": "promo.json"
  }
 };
