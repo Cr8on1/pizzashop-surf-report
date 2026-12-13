@@ -46,7 +46,7 @@ const VSG = (() => {
     { id:'herradura', lvl:2, n:'Herradura · La Isla', aka:'Herradura, The Island', r:'c', lat:9.6351, lon:-84.6616, swell:225, win:60, off:60, tide:[0,.5], min:5, max:12, k:.9, pow:1, type:'reef',
       en:'Left over rocky reef with sand near the island; needs 5–6 ft of W–SW swell to start working. Low to mid tide. Access by boat or a hard 40-minute walk.',
       es:'Izquierda sobre arrecife rocoso con arena cerca de la isla; necesita 5–6 pies de swell del O–SO para empezar. Marea baja a media. Acceso en bote o caminando 40 minutos duros.' },
-    { id:'jaco', lvl:0, n:'Jacó', r:'c', lat:9.5986, lon:-84.6216, swell:202, win:100, off:45, tide:[.45,1], min:2, max:7, k:.85, pow:0, type:'beach',
+    { id:'jaco', lvl:0, n:'Jacó', r:'c', lat:9.5986, lon:-84.6216, swell:202, win:100, off:45, tide:[.6,1], min:2, max:7, k:.85, pow:0, type:'beach',
       en:'Sheltered bay, so it runs smaller than Hermosa on south swells. The north end breaks bigger; the south end is mellower.',
       es:'Bahía protegida: con swell del sur rompe más pequeño que Hermosa. El lado norte rompe más grande; el sur es más tranquilo.',
       cams:[['Tortuga Surf Camp (LocalView)','https://localview.live/en/merchant/tortuga-surf-camp'],['Club del Mar (LocalView)','https://localview.live/en/merchant/club-del-mar-resort-condos']] },
@@ -112,7 +112,7 @@ const VSG = (() => {
         int:'{s} is for advanced surfers: heavy, hollow waves and strong rips. Build up at mellower breaks first.',
         big:'At {z} today, {s} is past your level. Sit this one out or pick a smaller break.'},
       tryAlt:'Try instead', lvlTag:['', 'Not for beginners', 'Advanced only'],
-      gusts:'gusts', swells:'Swells', watch:'Swell watch', watchNote:'Days 8 to 16, swell only. An early look from the long-range wave model: it often changes, so check again as it gets closer.',
+      gusts:'gusts', swells:'Swells', bestTide:'Best tide', bestSwell:'Best swell', bestWind:'Best wind', worksAt:'Works at', tl:['Low','Mid','High'], tlTo:'to', allTides:'All tides', bestToday:'Best tide today', noneToday:'Not in daylight today', bestNote:'Shaded on the chart', watch:'Swell watch', watchNote:'Days 8 to 16, swell only. An early look from the long-range wave model: it often changes, so check again as it gets closer.',
       conf:['Looking likely','Possible','Early sign'], alertT:'Swell on the way', alertTxt:'{p}s {dir} swell, around {z} at {s}, from {day}.', noWatch:'No long-range data right now.', watchHere:'Swell watch', keyQ:'What the colors mean', keyTxt:'Bar length is wave size. Color is the rating: size for this break, period, wind and tide. Each day shows its best daylight hour.', firstLight:'First light', lastLight:'Last light', airT:'Air', uvLvl:['low','moderate','high','very high','extreme'], uvTip:'SPF 50', energy:'Wave power', energyNote:'Offshore swell energy (estimate). Higher means more push in the waves.',
       eLvl:['Weak','Moderate','Solid','Strong','Heavy'], per:'Period',
       boardFor:'Board for today', ideal:'Best fit', fromQuiver:'From your quiver', addBoards:'Add your boards in My quiver for a pick from what you own.',
@@ -141,7 +141,7 @@ const VSG = (() => {
         int:'{s} es para surfistas avanzados: olas pesadas y tuberas con corrientes fuertes. Agarrá experiencia en playas más tranquilas primero.',
         big:'Con {z} hoy, {s} pasa tu nivel. Mejor no entrar o buscá una playa más pequeña.'},
       tryAlt:'Probá mejor', lvlTag:['', 'No para principiantes', 'Solo avanzados'],
-      gusts:'ráfagas', swells:'Swells', watch:'Vigilancia de swell', watchNote:'Días 8 a 16, solo swell. Un primer vistazo del modelo de olas de largo plazo: cambia seguido, revisalo de nuevo cuando se acerque.',
+      gusts:'ráfagas', swells:'Swells', bestTide:'Mejor marea', bestSwell:'Mejor swell', bestWind:'Mejor viento', worksAt:'Funciona con', tl:['Baja','Media','Alta'], tlTo:'a', allTides:'Todas las mareas', bestToday:'Mejor marea hoy', noneToday:'No hay con luz hoy', bestNote:'Sombreado en el gráfico', watch:'Vigilancia de swell', watchNote:'Días 8 a 16, solo swell. Un primer vistazo del modelo de olas de largo plazo: cambia seguido, revisalo de nuevo cuando se acerque.',
       conf:['Se ve probable','Posible','Primera señal'], alertT:'Viene swell', alertTxt:'Swell del {dir} de {p}s, cerca de {z} en {s}, desde el {day}.', noWatch:'No hay datos de largo plazo por ahora.', watchHere:'Vigilancia de swell', keyQ:'Qué significan los colores', keyTxt:'El largo de la barra es el tamaño de la ola. El color es la calificación: tamaño para esta playa, período, viento y marea. Cada día muestra su mejor hora con luz.', firstLight:'Primera luz', lastLight:'Última luz', airT:'Aire', uvLvl:['bajo','moderado','alto','muy alto','extremo'], uvTip:'SPF 50', energy:'Potencia de ola', energyNote:'Energía del swell mar adentro (estimada). Más alta significa olas con más empuje.',
       eLvl:['Débil','Moderada','Sólida','Fuerte','Pesada'], per:'Período',
       boardFor:'Tabla para hoy', ideal:'La ideal', fromQuiver:'De tus tablas', addBoards:'Agregá tus tablas en Mis tablas para elegir entre las que tenés.',
@@ -518,7 +518,7 @@ if (typeof window !== 'undefined') {
       <div class="row">
         <span><b>${esc(L.wind)}</b>${h.wdir != null ? arrow(h.wdir) : ''} ${esc(L.ws[h.ws] || '–')} · ${spd(h.wspd)}${h.wdir != null ? ' ' + compass(h.wdir) : ''}${h.gust != null ? `, ${esc(L.gusts)} ${spd(h.gust)}` : ''}</span>
         <span class="wide"><b>${esc(L.swells)}</b>${swellsOf(h).slice(0, link ? 1 : 3).map(c => `<span class="sl">${swellLine(c)}</span>`).join('') || '–'}</span>
-        <span><b>${esc(L.tide)}</b>${esc(tideTxt(h.tide))} · ${esc(nextTide(d, i))}</span>
+        <span><b>${esc(L.tide)}</b>${esc(tideTxt(h.tide))} · ${esc(nextTide(d, i))}${link ? '' : `<span class="sl">${esc(L.bestTide)}: ${esc(tideWords(spot))}${inBand(spot, h.tide) && !(spot.tide[0] <= 0.05 && spot.tide[1] >= 0.95) ? ' ✓' : ''}</span>`}</span>
         <span><b>${esc(L.water)}</b>${tmp(h.sst)}</span>
         ${link ? '' : `<span><b>${esc(L.airT)}</b>${tmp(h.air)}${uvTxt(d, h.d) ? ` · ${esc(uvTxt(d, h.d))}` : ''}</span>`}
         ${link ? '' : `<span><b>${esc(L.energy)}</b>${Math.round(h.pow)} kW/m · ${esc(L.eLvl[eIdx(h.pow)])}</span>`}
@@ -585,6 +585,27 @@ if (typeof window !== 'undefined') {
     const tw = twilightMin(spot.lat, day) / 60, sr = hrs(d.sun.sunrise[k]), ss = hrs(d.sun.sunset[k]);
     return { fl: sr - tw, sr, ss, ll: ss + tw };
   }
+  // A break's preferred tide band (0 = low, 1 = high) in words, e.g. "Mid to high".
+  function tideWords(spot) {
+    const L = t(), [a, b] = spot.tide;
+    if (a <= 0.05 && b >= 0.95) return L.allTides;
+    const lo = a < 0.25 ? 0 : a < 0.6 ? 1 : 2, hi = b > 0.75 ? 2 : b > 0.4 ? 1 : 0;
+    return lo === hi ? L.tl[lo] : `${L.tl[lo]} ${L.tlTo} ${L.tl[hi].toLowerCase()}`;
+  }
+  const inBand = (spot, td) => td && td.pos >= spot.tide[0] - 0.05 && td.pos <= spot.tide[1] + 0.05;
+  // Today's stretches of daylight (first light to last light) when the tide is in the break's best band, by quarter hour.
+  function bestWindows(spot, d, day) {
+    const lt = light(spot, d, day), hs = d.hours.filter(h => h.d === day && h.tide);
+    if (!lt || hs.length < 6) return null;
+    const at = x => { const k = Math.floor(x), h0 = hs.find(h => h.hr === k), h1 = hs.find(h => h.hr === k + 1) || h0; if (!h0) return null;
+      return { pos: h0.tide.pos + (h1.tide.pos - h0.tide.pos) * (x - k) }; };
+    const w = []; let s = null;
+    for (let x = Math.ceil(lt.fl * 4) / 4; x <= lt.ll; x += 0.25) {
+      const ok = inBand(spot, at(x));
+      if (ok && s == null) s = x; if ((!ok || x + 0.25 > lt.ll) && s != null) { const e = ok ? x : x - 0.25; if (e - s >= 0.5) w.push([s, e]); s = null; }
+    }
+    return w;
+  }
   function tideSVG(d, day, spot) {
     const idx = d.hours.map((h, i) => [h, i]).filter(([h]) => h.d === day && h.sea != null);
     if (idx.length < 6) return `<p class="note">${esc(t().noTide)}</p>`;
@@ -596,6 +617,7 @@ if (typeof window !== 'undefined') {
     const lt = spot && light(spot, d, day), band = (a, b, op) => b > a ? `<rect x="${x(a).toFixed(1)}" y="0" width="${(x(b) - x(a)).toFixed(1)}" height="${H - 10}" fill="currentColor" opacity="${op}"/>` : '';
     return `<svg viewBox="0 0 ${W} ${H + 10}" role="img" aria-label="${esc(t().tideToday)}">
       ${lt ? band(0, lt.fl, .13) + band(lt.fl, lt.sr, .06) + band(lt.ss, lt.ll, .06) + band(lt.ll, 23, .13) : ''}
+      ${spot ? (bestWindows(spot, d, day) || []).map(([a, b]) => `<rect x="${x(a).toFixed(1)}" y="0" width="${(x(b) - x(a)).toFixed(1)}" height="${H - 10}" fill="var(--r4)" opacity=".22"/>`).join('') : ''}
       <polygon points="${x(idx[0][0].hr)},${H - 10} ${pts} ${x(idx[idx.length - 1][0].hr)},${H - 10}" fill="${C.tide}" fill-opacity=".18"/>
       <polyline points="${pts}" fill="none" stroke="${C.tide}" stroke-width="2.5"/>
       ${ex.map(e => { const f = Math.floor(e.i), xx = clampX(x(d.hours[f].hr + e.i - f)), yy = y(e.v); return `<circle cx="${xx}" cy="${yy}" r="3.5" fill="${C.tide}"/><text x="${Math.min(W - 34, Math.max(34, xx))}" y="${e.hi ? Math.max(12, yy - 8) : yy + 16}" text-anchor="middle" font-size="12" fill="currentColor">${esc((e.hi ? t().high : t().low) + ' ' + exTime(d, e))}</text>`; }).join('')}
@@ -627,7 +649,7 @@ if (typeof window !== 'undefined') {
           <div class="barbox"><div class="bar r${x.r}" style="height:${bh.toFixed(0)}px"></div></div>
           <span class="per" title="${esc(L.per)}">${x.s.lead ? Math.round(x.s.lead.t) + 's' : '–'}</span><span class="note">${x.s.lead ? compass(x.s.lead.d) : ''}</span>
           <span>${x.wdir != null ? arrow(x.wdir) : ''}${x.wspd != null ? Math.round(st.units === 'm' ? x.wspd * 1.852 : x.wspd) : '–'}</span>
-          <span class="note">${x.tide ? (x.tide.rising ? '↑' : '↓') + Math.round(x.tide.pos * 100) + '%' : ''}</span></div>`;
+          <span class="note${inBand(spot, x.tide) ? ' tgood' : ''}">${x.tide ? (x.tide.rising ? '↑' : '↓') + Math.round(x.tide.pos * 100) + '%' : ''}</span></div>`;
       }).join('')}</div>
       <h2 class="sec">${esc(L.week)}</h2><div class="card days">${days.map(dd => {
         const hs = d.hours.filter(x => x.d === dd && daylight(x)); if (!hs.length) return '';
@@ -642,12 +664,19 @@ if (typeof window !== 'undefined') {
         <div class="kv"><b>${esc(L.energy)}</b><span class="num">${Math.round(h.pow)} kW/m</span><small>${esc(L.eLvl[eIdx(h.pow)])}</small></div></div>
       <p class="note">${esc(L.energyNote)}</p>
       <h2 class="sec">${esc(L.tideToday)}</h2><div class="card tide">${tideSVG(d, h.d, spot)}
+      ${(() => { const w = bestWindows(spot, d, h.d); if (w == null) return ''; return `<p class="besttide"><b>${esc(L.bestToday)} (${esc(tideWords(spot))}):</b> ${w.length ? w.map(([a, b]) => `${fmtH(a)}–${fmtH(b)}`).join(', ') + ` · <span class="note">${esc(L.bestNote)}</span>` : esc(L.noneToday)}</p>`; })()}
       ${(() => { const lt = light(spot, d, h.d); return lt ? `<div class="sun4"><span><b>${esc(L.firstLight)}</b>${fmtH(lt.fl)}</span><span><b>${esc(L.sunrise)}</b>${fmtH(lt.sr)}</span><span><b>${esc(L.sunset)}</b>${fmtH(lt.ss)}</span><span><b>${esc(L.lastLight)}</b>${fmtH(lt.ll)}</span></div>` : ''; })()}</div>
       <h2 class="sec">${esc(L.cams)}</h2>`;
     if (spot.cams) o += `<div class="cams">${spot.cams.map(([n, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">▶ ${esc(n)}</a>`).join('')}</div>`;
     else if (near) o += `<p class="note">${esc(L.nearCam)} ${esc(near[0].n)} (${near[1]} km)</p><div class="cams">${near[0].cams.map(([n, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">▶ ${esc(n)}</a>`).join('')}</div>`;
     else o += `<p class="note">${esc(L.noCam)}</p>`;
-    o += `<h2 class="sec">${esc(L.about)}</h2><div class="card"><p style="margin:0">${esc(spot[st.lang])}</p></div>`;
+    const ftr = st.units === 'm' ? `${(spot.min / FT).toFixed(1)}–${(spot.max / FT).toFixed(1)} m` : `${spot.min}–${spot.max} ft`;
+    o += `<h2 class="sec">${esc(L.about)}</h2><div class="grid2 best">
+        <div class="kv"><b>${esc(L.bestTide)}</b><span>${esc(tideWords(spot))}</span></div>
+        <div class="kv"><b>${esc(L.bestSwell)}</b><span>${arrow(spot.swell)} ${compass(spot.swell)}</span></div>
+        <div class="kv"><b>${esc(L.bestWind)}</b><span>${arrow(spot.off)} ${compass(spot.off)}</span><small>${esc(L.ws.off)}</small></div>
+        <div class="kv"><b>${esc(L.worksAt)}</b><span class="num">${ftr}</span></div></div>
+      <div class="card" style="margin-top:10px"><p style="margin:0">${esc(spot[st.lang])}</p></div>`;
     return o + footer();
   }
 
