@@ -62,6 +62,7 @@ window.THEME = {
  },
  "promoUrl": "https://pizzashop-promo.pages.dev/promo.json",
  "mapBase": "https://cr8on1.github.io/surf-map/",
- "share": "https://cr8on1.github.io/pizzashop-surf-report/"
+ "movedTo": "https://pizzashop-surf-report.pages.dev/",
+ "share": "https://pizzashop-surf-report.pages.dev/"
 };
-// tps-b451681f6f
+// tps-e474f9f2bc
