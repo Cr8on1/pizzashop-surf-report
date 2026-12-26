@@ -1,4 +1,4 @@
-const V = 'tps-3beeea1f76';
+const V = 'tps-b7925ce7fa';
 const DATA = ['https://pizzashop-promo.pages.dev/', 'https://cr8on1.github.io/surf-map/']; // the promo and swell-map addresses when they live on other sites
 const SHELL = ['./', 'index.html', 'app.js', 'theme.js', 'theme.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.png', 'share-qr.svg', 'fonts/raleway-400.woff2', 'fonts/raleway-700.woff2', 'fonts/teko-300.woff2', 'fonts/teko-500.woff2'];
 // Install only a complete, matching set: each file is asked for by version, and the page, app and theme must carry this
