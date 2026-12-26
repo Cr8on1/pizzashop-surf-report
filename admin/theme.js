@@ -64,4 +64,4 @@ window.THEME = {
  "mapBase": "https://cr8on1.github.io/surf-map/",
  "admin": true
 };
-// tps-admin-1da10e4dcf
+// tps-admin-99c410fb6b
